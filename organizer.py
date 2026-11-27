@@ -7,8 +7,8 @@ import re
 import shutil
 import uuid
 
-import fitz
-from docx import Document
+import pymupdf
+from docx_utils import read_docx
 from langchain.agents import create_agent
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
@@ -62,10 +62,10 @@ class Workspace:
             p = self.source(filename)
             before = digest(p)
             if p.suffix.lower() == ".pdf":
-                with fitz.open(p) as doc:
+                with pymupdf.open(p) as doc:
                     content = "\n".join(doc[i].get_text() for i in range(min(2,len(doc))))
             elif p.suffix.lower() == ".docx":
-                content = "\n".join(x.text for x in Document(p).paragraphs[:30])
+                content = read_docx(p)
             else:
                 with p.open(encoding="utf-8", errors="replace") as f:
                     content = f.read(3000)
