@@ -14,10 +14,10 @@ def generate(root: Path):
         "Personal": ("Travel itinerary", "Hotel reservation and departure date"),
     }
     for i, (category, (title, body)) in enumerate(categories.items()):
-        for j in range(6):
-            n = i * 6 + j
+        for j in range(12):
+            n = i * 12 + j
             ext = [".txt", ".pdf", ".docx"][j % 3]
-            name = f"download_{(n * 17) % 31:02d}{ext}"
+            name = f"download_{(n * 17) % 61:02d}{ext}"
             content = f"{title}\n{body} {j+1}. Date: 202{4+j%3}-11-12."
             path = root / name
             if ext == ".txt":
@@ -35,4 +35,4 @@ def generate(root: Path):
 
 if __name__ == "__main__":
     generate(Path("demo_downloads"))
-    print("Created 30 synthetic files.")
+    print("Created 60 synthetic files.")
