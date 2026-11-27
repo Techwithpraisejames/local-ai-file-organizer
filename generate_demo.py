@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
-import fitz
-from docx import Document
+import pymupdf
+from docx_utils import write_docx
 
 def generate(root: Path):
     root.mkdir(exist_ok=False)
@@ -23,13 +23,11 @@ def generate(root: Path):
             if ext == ".txt":
                 path.write_text(content, encoding="utf-8")
             elif ext == ".pdf":
-                with fitz.open() as doc:
+                with pymupdf.open() as doc:
                     doc.new_page().insert_text((72,72), content)
                     doc.save(path)
             else:
-                doc = Document()
-                doc.add_paragraph(content)
-                doc.save(path)
+                write_docx(path, content)
             expected[name] = category
     root.with_name(root.name + "_expected.json").write_text(json.dumps(expected, indent=2), encoding="utf-8")
 
